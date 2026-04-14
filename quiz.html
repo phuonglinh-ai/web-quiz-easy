@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeeVan AI - Siêu Quiz KNTN 6</title>
+  <style>
+    :root {
+      --primary: #4a90e2;
+      --primary-soft: #eef6ff;
+      --success: #27ae60;
+      --error: #e74c3c;
+      --warning: #f39c12;
+      --dark: #2c3e50;
+      --muted: #6b7280;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, #dfeeff 0%, transparent 35%),
+        radial-gradient(circle at top right, #e7fff3 0%, transparent 28%),
+        var(--bg);
+      color: var(--dark);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .title {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .info-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .info-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .toggle-list {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 26px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .toggle-item input {
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    .toggle-item label {
+      cursor: pointer;
+      line-height: 1.5;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #eef2f7;
+      color: var(--dark);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .quiz-top {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-meta-text {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #edf2f7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #6bb5ff);
+      transition: width 0.3s ease;
+    }
+
+    .img-box {
+      width: 100%;
+      min-height: 250px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-caption {
+      padding: 10px 12px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .question {
+      margin: 0 0 18px;
+      font-size: 1.45rem;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      padding: 15px 16px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: white;
+      text-align: left;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--dark);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn.correct {
+      background: #eafaf1;
+      border-color: var(--success);
+      color: #166534;
+    }
+
+    .opt-btn.wrong {
+      background: #fff1f1;
+      border-color: var(--error);
+      color: #991b1b;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      border-radius: 16px;
+      padding: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      line-height: 1.6;
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feedback-correct {
+      color: var(--success);
+    }
+
+    .feedback-wrong {
+      color: var(--error);
+    }
+
+    .footer-actions {
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .result-box {
+      text-align: center;
+      animation: slideIn 0.55s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .medal-icon {
+      font-size: 4.8rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .rank-name {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .result-msg {
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0 auto 18px;
+      max-width: 540px;
+    }
+
+    .score-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 18px 0;
+    }
+
+    .score-circle {
+      width: 155px;
+      height: 155px;
+      border: 8px solid var(--primary);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f8fbff;
+      box-shadow: 0 10px 20px rgba(74, 144, 226, 0.18);
+    }
+
+    .score-main {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+      text-align: left;
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .summary-box strong {
+      display: block;
+      font-size: 1.25rem;
+      margin-top: 6px;
+    }
+
+    .review-box {
+      text-align: left;
+      margin-top: 24px;
+      background: #fffdf5;
+      border: 1px solid #f5e6b3;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .review-box h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .review-item {
+      border-top: 1px dashed #e7d9a1;
+      padding-top: 14px;
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    .review-item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    .review-label {
+      font-weight: 700;
+    }
+
+    .question-nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mini-tag {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #eef2f7;
+      font-size: 0.9rem;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      z-index: 9999;
+      top: -10px;
+      border-radius: 2px;
+      animation: fall 3.2s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .title {
+        font-size: 1.65rem;
+      }
+
+      .question {
+        font-size: 1.2rem;
+      }
+
+      .img-box {
+        min-height: 210px;
+      }
+
+      .score-circle {
+        width: 135px;
+        height: 135px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- MÀN HÌNH GIỚI THIỆU -->
+    <section id="intro-screen" class="card">
+      <div class="badge">Quiz trắc nghiệm tương tác</div>
+      <h1 class="title" id="quiz-title">Siêu Quiz KNTN 6</h1>
+      <p class="subtitle" id="quiz-description">
+        Bài quiz giúp học sinh ôn tập kiến thức Sinh học bằng hình thức trắc nghiệm nhiều lựa chọn, có hình minh họa và phản hồi ngay sau mỗi câu.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-label">Môn học</div>
+          <div class="info-value" id="subject-name">Khoa học tự nhiên 6</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Số câu hỏi</div>
+          <div class="info-value" id="total-question-count">0 câu</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Hình ảnh</div>
+          <div class="info-value">URL / ảnh local đều hỗ trợ</div>
+        </div>
+      </div>
+
+      <div class="toggle-list">
+        <div class="toggle-item">
+          <input type="checkbox" id="shuffle-questions" checked />
+          <label for="shuffle-questions">Xáo trộn thứ tự câu hỏi để học sinh không ghi nhớ vị trí câu.</label>
+        </div>
+        <div class="toggle-item">
+          <input type="checkbox" id="shuffle-options" checked />
+          <label for="shuffle-options">Xáo trộn thứ tự đáp án để tăng tính luyện tập thật sự.</label>
+        </div>
+        <div class="toggle-item">
+          <input type="checkbox" id="show-review" checked />
+          <label for="show-review">Hiển thị phần xem lại các câu làm sai ở cuối bài để học sinh ôn tập.</label>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="start-btn">Bắt đầu làm bài</button>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH QUIZ -->
+    <section id="quiz-screen" class="card hidden">
+      <div class="quiz-top">
+        <div class="quiz-meta">
+          <div class="quiz-meta-text" id="question-count-text">Câu 1 / 4</div>
+          <div class="question-nav">
+            <span class="mini-tag" id="score-live">Điểm hiện tại: 0</span>
+            <span class="mini-tag" id="percent-live">0%</span>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="img-box" id="img-container"></div>
+      <div class="img-caption" id="img-caption"></div>
+
+      <h2 class="question" id="question-text">Đang tải câu hỏi...</h2>
+
+      <div class="options" id="options-list"></div>
+
+      <div class="feedback-box hidden" id="feedback-box">
+        <div class="feedback-title" id="feedback-title"></div>
+        <div id="feedback-explain"></div>
+      </div>
+
+      <div class="footer-actions">
+        <button class="btn-secondary" id="restart-btn-top">Làm lại từ đầu</button>
+        <button class="btn-primary" id="next-btn" disabled>Tiếp tục ➜</button>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH KẾT QUẢ -->
+    <section id="result-screen" class="card hidden">
+      <div class="result-box">
+        <span class="medal-icon" id="medal">🏆</span>
+        <div class="rank-name" id="rank-name">XUẤT SẮC</div>
+        <p class="result-msg" id="rank-message">Bạn đã hoàn thành bài quiz rất tốt!</p>
+
+        <div class="score-wrap">
+          <div class="score-circle">
+            <div class="score-main" id="final-score">0/0</div>
+            <div class="score-sub" id="final-percent">0%</div>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-box">
+            Số câu đúng
+            <strong id="correct-count">0</strong>
+          </div>
+          <div class="summary-box">
+            Tổng số câu
+            <strong id="total-count">0</strong>
+          </div>
+          <div class="summary-box">
+            Tỉ lệ chính xác
+            <strong id="accuracy-text">0%</strong>
+          </div>
+          <div class="summary-box">
+            Lời khen
+            <strong id="praise-text">Cố gắng nhé!</strong>
+          </div>
+        </div>
+
+        <div class="review-box hidden" id="review-box">
+          <h3>Xem lại các câu cần ôn thêm</h3>
+          <div id="review-list"></div>
+        </div>
+
+        <div class="btn-row" style="justify-content:center; margin-top: 24px;">
+          <button class="btn-secondary" id="back-home-btn">Về màn hình đầu</button>
+          <button class="btn-primary" id="restart-btn-bottom">Làm lại bài này</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /*
+      =============================
+      CẤU HÌNH QUIZ
+      =============================
+      - Bạn có thể thay img bằng:
+        + link Internet: "https://..."
+        + ảnh local cùng thư mục: "images/cau1.jpg"
+      - fallbackImg dùng khi ảnh chính bị lỗi tải
+    */
+    const quizConfig = {
+      title: "Siêu Quiz KNTN 6",
+      description: "Bài quiz ôn tập kiến thức về nguyên sinh vật, nấm, thực vật và động vật. Mỗi câu có hình minh họa để học sinh dễ liên hệ kiến thức.",
+      subject: "Khoa học tự nhiên 6",
+      fallbackImg: "https://via.placeholder.com/900x500?text=Hinh+minh+hoa",
+      data: [
+        {
+          question: "Nội dung nào dưới đây là đúng khi nói về nguyên sinh vật?",
+          choices: [
+            "Nguyên sinh vật là nhóm sinh vật đơn bào, nhân thực, có kích thước hiển vi.",
+            "Nguyên sinh vật là nhóm động vật đơn bào, nhân thực, có kích thước hiển vi.",
+            "Hầu hết nguyên sinh vật là cơ thể đơn bào, nhân thực, có kích thước hiển vi. Một số có cấu tạo đa bào, kích thước lớn, có thể nhìn thấy bằng mắt thường.",
+            "Hầu hết nguyên sinh vật là cơ thể đa bào, nhân thực, kích thước lớn, có thể nhìn thấy rất rõ bằng mắt thường."
+          ],
+          correctIndex: 2,
+          image: "https://www.kidsup.net/wp-content/uploads/2026/02/nguyen-sinh-vat-co-may-loai.jpg",
+          imageAlt: "Hình minh họa về nguyên sinh vật",
+          imageCaption: "Có thể thay ảnh bằng hình hiển vi, tranh sách giáo khoa hoặc ảnh tự tạo bằng AI.",
+          explanation: "Đáp án đúng là C vì đa số nguyên sinh vật là đơn bào, nhân thực, kích thước hiển vi; tuy vậy vẫn có một số dạng đa bào và kích thước lớn."
+        },
+        {
+          question: "Khẳng định nào dưới đây đúng khi nói về cấu tạo của nấm?",
+          choices: [
+            "Phần sợi nấm là cơ quan sinh sản.",
+            "Phần sợi nấm là cơ quan sinh dưỡng.",
+            "Phần mũ nấm là cơ quan sinh dưỡng.",
+            "Phần mũ nấm vừa là cơ quan sinh sản vừa là cơ quan sinh dưỡng."
+          ],
+          correctIndex: 1,
+          image: "https://trungtamthuoc.com/images/item/nam-huong-4.jpg",
+          imageAlt: "Hình minh họa cấu tạo của nấm",
+          imageCaption: "Nên dùng ảnh rõ phần sợi nấm và mũ nấm để học sinh dễ quan sát.",
+          explanation: "Đáp án đúng là B vì sợi nấm là phần sinh dưỡng của nấm, giúp hút chất dinh dưỡng từ môi trường."
+        },
+        {
+          question: "Thực vật góp phần làm giảm ô nhiễm môi trường bằng cách nào?",
+          choices: [
+            "Giảm bụi và khí độc, tăng hàm lượng CO2.",
+            "Giảm bụi và khí độc, cân bằng hàm lượng CO2 và O2.",
+            "Giảm bụi và khí độc, giảm hàm lượng O2.",
+            "Giảm bụi và sinh vật gây bệnh, tăng hàm lượng CO2."
+          ],
+          correctIndex: 1,
+          image: "https://sohanews.sohacdn.com/zoom/480_300/160588918557773824/2023/5/16/photo1684223308547-1684223308655748294744.jpg",
+          imageAlt: "Hình cây xanh góp phần bảo vệ môi trường",
+          imageCaption: "Có thể thay bằng ảnh cây xanh, rừng, công viên hoặc ảnh AI về môi trường xanh sạch.",
+          explanation: "Đáp án đúng là B vì thực vật giúp giữ bụi, hấp thụ một phần khí độc và góp phần cân bằng khí CO2 và O2."
+        },
+        {
+          question: "Đặc điểm cơ bản nhất để phân biệt nhóm động vật có xương sống với nhóm động vật không xương sống là gì?",
+          choices: [
+            "Hình thái đa dạng.",
+            "Có xương sống.",
+            "Kích thước cơ thể lớn.",
+            "Sống lâu."
+          ],
+          correctIndex: 1,
+          image: "https://vietwebgroup.vn/uploads/hoi-dap/tim-hieu-ve-dong-vat-khong-xuong-song-la-gi1.jpg",
+          imageAlt: "Hình minh họa động vật có xương sống và không xương sống",
+          imageCaption: "Nên chọn ảnh so sánh hai nhóm để học sinh dễ nhớ điểm khác biệt.",
+          explanation: "Đáp án đúng là B vì xương sống là dấu hiệu cơ bản nhất để phân biệt hai nhóm động vật này."
+        }
+      ]
+    };
+
+    let quizData = [];
+    let current = 0;
+    let score = 0;
+    let selectedAnswer = null;
+    let wrongQuestions = [];
+
+    const introScreen = document.getElementById("intro-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const quizTitle = document.getElementById("quiz-title");
+    const quizDescription = document.getElementById("quiz-description");
+    const subjectName = document.getElementById("subject-name");
+    const totalQuestionCount = document.getElementById("total-question-count");
+
+    const questionCountText = document.getElementById("question-count-text");
+    const scoreLive = document.getElementById("score-live");
+    const percentLive = document.getElementById("percent-live");
+    const progressFill = document.getElementById("progress-fill");
+    const imgContainer = document.getElementById("img-container");
+    const imgCaption = document.getElementById("img-caption");
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+    const feedbackBox = document.getElementById("feedback-box");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const feedbackExplain = document.getElementById("feedback-explain");
+    const nextBtn = document.getElementById("next-btn");
+
+    const medal = document.getElementById("medal");
+    const rankName = document.getElementById("rank-name");
+    const rankMessage = document.getElementById("rank-message");
+    const finalScore = document.getElementById("final-score");
+    const finalPercent = document.getElementById("final-percent");
+    const correctCount = document.getElementById("correct-count");
+    const totalCount = document.getElementById("total-count");
+    const accuracyText = document.getElementById("accuracy-text");
+    const praiseText = document.getElementById("praise-text");
+    const reviewBox = document.getElementById("review-box");
+    const reviewList = document.getElementById("review-list");
+
+    const shuffleQuestionsCheckbox = document.getElementById("shuffle-questions");
+    const shuffleOptionsCheckbox = document.getElementById("shuffle-options");
+    const showReviewCheckbox = document.getElementById("show-review");
+
+    document.getElementById("start-btn").addEventListener("click", startQuiz);
+    document.getElementById("next-btn").addEventListener("click", handleNext);
+    document.getElementById("restart-btn-top").addEventListener("click", restartQuiz);
+    document.getElementById("restart-btn-bottom").addEventListener("click", restartQuiz);
+    document.getElementById("back-home-btn").addEventListener("click", goHome);
+
+    initIntro();
+
+    function initIntro() {
+      quizTitle.textContent = quizConfig.title;
+      quizDescription.textContent = quizConfig.description;
+      subjectName.textContent = quizConfig.subject;
+      totalQuestionCount.textContent = `${quizConfig.data.length} câu`;
+    }
+
+    function startQuiz() {
+      quizData = prepareQuizData(quizConfig.data, {
+        shuffleQuestions: shuffleQuestionsCheckbox.checked,
+        shuffleOptions: shuffleOptionsCheckbox.checked
+      });
+
+      current = 0;
+      score = 0;
+      selectedAnswer = null;
+      wrongQuestions = [];
+
+      introScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      loadQuestion();
+    }
+
+    function prepareQuizData(data, options) {
+      let cloned = data.map((item) => ({
+        question: item.question,
+        choices: [...item.choices],
+        correctIndex: item.correctIndex,
+        image: item.image,
+        imageAlt: item.imageAlt || "Hình minh họa",
+        imageCaption: item.imageCaption || "",
+        explanation: item.explanation || ""
+      }));
+
+      if (options.shuffleOptions) {
+        cloned = cloned.map(shuffleQuestionOptions);
+      }
+
+      if (options.shuffleQuestions) {
+        shuffleArray(cloned);
+      }
+
+      return cloned;
+    }
+
+    function shuffleQuestionOptions(item) {
+      const pairs = item.choices.map((choice, index) => ({
+        text: choice,
+        isCorrect: index === item.correctIndex
+      }));
+
+      shuffleArray(pairs);
+
+      return {
+        ...item,
+        choices: pairs.map((pair) => pair.text),
+        correctIndex: pairs.findIndex((pair) => pair.isCorrect)
+      };
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function loadQuestion() {
+      selectedAnswer = null;
+      nextBtn.disabled = true;
+      feedbackBox.classList.add("hidden");
+
+      const item = quizData[current];
+      const total = quizData.length;
+      const progressPercent = ((current + 1) / total) * 100;
+      const livePercent = total === 0 ? 0 : Math.round((score / total) * 100);
+
+      questionCountText.textContent = `Câu ${current + 1} / ${total}`;
+      scoreLive.textContent = `Điểm hiện tại: ${score}`;
+      percentLive.textContent = `${livePercent}%`;
+      progressFill.style.width = `${progressPercent}%`;
+
+      renderImage(item);
+      questionText.textContent = `Câu ${current + 1}. ${item.question}`;
+      renderOptions(item);
+    }
+
+    function renderImage(item) {
+      const safeAlt = escapeHtml(item.imageAlt || `Hình minh họa cho câu ${current + 1}`);
+      const safeSrc = escapeHtml(item.image || quizConfig.fallbackImg);
+
+      imgContainer.innerHTML = `
+        <img
+          src="${safeSrc}"
+          alt="${safeAlt}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='${escapeForAttr(quizConfig.fallbackImg)}';"
+        />
+      `;
+      imgCaption.textContent = item.imageCaption || "";
+    }
+
+    function renderOptions(item) {
+      optionsList.innerHTML = "";
+
+      item.choices.forEach((choice, index) => {
+        const button = document.createElement("button");
+        button.className = "opt-btn";
+        button.type = "button";
+        button.innerHTML = `<strong>${String.fromCharCode(65 + index)}.</strong> ${escapeHtml(choice)}`;
+
+        button.addEventListener("click", () => handleAnswer(index));
+        optionsList.appendChild(button);
+      });
+    }
+
+    function handleAnswer(index) {
+      if (selectedAnswer !== null) return;
+
+      selectedAnswer = index;
+
+      const item = quizData[current];
+      const buttons = document.querySelectorAll(".opt-btn");
+      buttons.forEach((btn) => (btn.disabled = true));
+
+      const isCorrect = index === item.correctIndex;
+
+      if (isCorrect) {
+        score++;
+        buttons[index].classList.add("correct");
+        feedbackTitle.textContent = "Chính xác! Em làm rất tốt.";
+        feedbackTitle.className = "feedback-title feedback-correct";
+      } else {
+        buttons[index].classList.add("wrong");
+        buttons[item.correctIndex].classList.add("correct");
+        feedbackTitle.textContent = "Chưa đúng. Cùng xem lại nhé.";
+        feedbackTitle.className = "feedback-title feedback-wrong";
+
+        wrongQuestions.push({
+          questionNumber: current + 1,
+          question: item.question,
+          yourAnswer: item.choices[index],
+          correctAnswer: item.choices[item.correctIndex],
+          explanation: item.explanation
+        });
+      }
+
+      feedbackExplain.innerHTML = `
+        <div><span class="review-label">Đáp án đúng:</span> ${escapeHtml(item.choices[item.correctIndex])}</div>
+        <div style="margin-top:8px;"><span class="review-label">Giải thích:</span> ${escapeHtml(item.explanation || "Chưa có lời giải cho câu này.")}</div>
+      `;
+      feedbackBox.classList.remove("hidden");
+
+      const total = quizData.length;
+      const livePercent = Math.round((score / total) * 100);
+      scoreLive.textContent = `Điểm hiện tại: ${score}`;
+      percentLive.textContent = `${livePercent}%`;
+
+      nextBtn.disabled = false;
+      nextBtn.textContent = current === total - 1 ? "Xem kết quả" : "Tiếp tục ➜";
+    }
+
+    function handleNext() {
+      current++;
+      if (current < quizData.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      const total = quizData.length;
+      const percent = total === 0 ? 0 : Math.round((score / total) * 100);
+      const result = getResultData(percent);
+
+      finalScore.textContent = `${score}/${total}`;
+      finalPercent.textContent = `${percent}%`;
+      correctCount.textContent = score;
+      totalCount.textContent = total;
+      accuracyText.textContent = `${percent}%`;
+      praiseText.textContent = result.praise;
+
+      medal.textContent = result.medal;
+      rankName.textContent = result.rank;
+      rankMessage.textContent = result.message;
+
+      if (percent >= 90) {
+        createConfetti();
+      }
+
+      if (showReviewCheckbox.checked && wrongQuestions.length > 0) {
+        reviewBox.classList.remove("hidden");
+        renderReview();
+      } else {
+        reviewBox.classList.add("hidden");
+        reviewList.innerHTML = "";
+      }
+    }
+
+    function getResultData(percent) {
+      if (percent === 100) {
+        return {
+          medal: "🏆",
+          rank: "NHÀ KHOA HỌC NHÍ",
+          praise: "Xuất sắc",
+          message: "Tuyệt vời! Em đã trả lời đúng toàn bộ câu hỏi. Kiến thức của em rất vững vàng và đáng khen."
+        };
+      }
+
+      if (percent >= 90) {
+        return {
+          medal: "🥇",
+          rank: "XUẤT SẮC",
+          praise: "Rất ấn tượng",
+          message: "Em làm bài rất tốt! Chỉ còn một chút nữa là đạt điểm tuyệt đối."
+        };
+      }
+
+      if (percent >= 70) {
+        return {
+          medal: "🥈",
+          rank: "RẤT TỐT",
+          praise: "Đáng khen",
+          message: "Em nắm khá chắc kiến thức. Chỉ cần ôn thêm vài ý nhỏ là sẽ còn tốt hơn nữa."
+        };
+      }
+
+      if (percent >= 50) {
+        return {
+          medal: "📘",
+          rank: "KHÁ",
+          praise: "Đang tiến bộ",
+          message: "Em đã có nền tảng rồi. Hãy xem lại các câu sai để củng cố thêm kiến thức nhé."
+        };
+      }
+
+      return {
+        medal: "💪",
+        rank: "CỐ GẮNG THÊM",
+        praise: "Không bỏ cuộc",
+        message: "Không sao cả, luyện tập thêm một chút là em sẽ tiến bộ rất nhanh. Cố lên nhé!"
+      };
+    }
+
+    function renderReview() {
+      reviewList.innerHTML = wrongQuestions.map((item) => `
+        <div class="review-item">
+          <div><span class="review-label">Câu ${item.questionNumber}:</span> ${escapeHtml(item.question)}</div>
+          <div><span class="review-label">Em chọn:</span> ${escapeHtml(item.yourAnswer)}</div>
+          <div><span class="review-label">Đáp án đúng:</span> ${escapeHtml(item.correctAnswer)}</div>
+          <div><span class="review-label">Giải thích:</span> ${escapeHtml(item.explanation || "Chưa có lời giải cho câu này.")}</div>
+        </div>
+      `).join("");
+    }
+
+    function restartQuiz() {
+      startQuiz();
+    }
+
+    function goHome() {
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.add("hidden");
+      introScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function createConfetti() {
+      const colors = ["#f2d74e", "#95c3de", "#ff9a91", "#baffc9", "#f2ceff", "#9ad0f5"];
+
+      for (let i = 0; i < 120; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDelay = Math.random() * 0.8 + "s";
+        c.style.transform = `translateY(0) rotate(${Math.random() * 360}deg)`;
+        c.style.width = 8 + Math.random() * 8 + "px";
+        c.style.height = 8 + Math.random() * 8 + "px";
+        document.body.appendChild(c);
+
+        setTimeout(() => c.remove(), 4200);
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function escapeForAttr(text) {
+      return String(text).replaceAll("'", "\\'");
+    }
+  </script>
+</body>
+</html>
